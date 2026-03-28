@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Manrope", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  --color-primary: #00666d;
+  --color-primary-container: #008189;
+  --color-primary-fixed: #7df4ff;
+  --color-secondary: #006c48;
+  --color-secondary-container: #92f7c3;
+  --color-tertiary: #00628c;
+  --color-tertiary-container: #027cb0;
+  --color-surface: #f7f9fb;
+  --color-surface-container: #eceef0;
+  --color-surface-container-low: #f2f4f6;
+  --color-surface-container-high: #e6e8ea;
+  --color-surface-container-highest: #e0e3e5;
+  --color-on-surface: #191c1e;
+  --color-on-surface-variant: #414754;
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-body;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-xl border border-white/20;
+  }
+  
+  .pulse-glow {
+    box-shadow: 0 0 0 0 rgba(125, 244, 255, 0.4);
+    animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(125, 244, 255, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(125, 244, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(125, 244, 255, 0); }
+}
+
+/* Material Symbols fallback if needed, but we'll use Lucide */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
